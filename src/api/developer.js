@@ -28,6 +28,7 @@ function validPath(path) {
   if (typeof path !== 'string' || path.length > 240) return false;
   if (path.startsWith('/') || path.includes('\\') || path.split('/').some((part) => !part || part === '.' || part === '..')) return false;
   if (!ALLOWED_PREFIXES.some((prefix) => path.startsWith(prefix))) return false;
+  if (path === 'src/api/developer.js' || path === 'src/vercel.json') return false;
   const extension = path.slice(path.lastIndexOf('.'));
   return ALLOWED_EXTENSIONS.has(extension);
 }
@@ -72,7 +73,6 @@ async function openai(input, tools, apiKey, model, previousResponseId = null) {
         'When finished, summarize changed files, design decisions, and any remaining risks.'
       ].join('\\n'),
       input,
-      ...(previousResponseId ? { previous_response_id: previousResponseId } : {}),
       tools,
       max_output_tokens: 12000,
       store: false
@@ -147,7 +147,9 @@ export default async function handler(req, res) {
     let changedFiles = [];
     const runTool = async (name, args) => {
       if (name === 'list_project_files') {
-        const tree = await github(`/repos/${OWNER}/${REPO}/git/trees/${branch}?recursive=1`, githubToken);
+        const branchRef = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${encodeURIComponent(branch)}`, githubToken);
+        const branchCommit = await github(`/repos/${OWNER}/${REPO}/git/commits/${branchRef.object.sha}`, githubToken);
+        const tree = await github(`/repos/${OWNER}/${REPO}/git/trees/${branchCommit.tree.sha}?recursive=1`, githubToken);
         return tree.tree.filter((item) => item.type === 'blob' && item.path.startsWith('src/')).map((item) => item.path);
       }
       if (name === 'read_project_file') {
@@ -205,7 +207,7 @@ export default async function handler(req, res) {
         }
         outputs.push({ type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(output) });
       }
-      response = await openai(outputs, tools, openaiKey, model, response.id);
+      response = await openai([...(response.output || []), ...outputs], tools, openaiKey, model);
     }
 
     if (!changedFiles.length) {
