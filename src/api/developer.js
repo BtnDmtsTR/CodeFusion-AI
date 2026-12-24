@@ -79,8 +79,36 @@ async function openai(input, tools, apiKey, model, previousResponseId = null) {
     })
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error?.message || `OpenAI API error (${response.status})`);
+  if (!response.ok) {
+    const error = new Error(data.error?.message || `OpenAI API error (${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
+}
+
+async function openaiWithFallback(input, tools, apiKey, preferredModel) {
+  const candidates = [...new Set([
+    preferredModel,
+    'gpt-6.2-sol',
+    'gpt-6-sol',
+    'gpt-5.6-sol',
+    'gpt-5.5',
+    'gpt-5.4-mini'
+  ])].filter(Boolean);
+
+  let lastError;
+  for (const model of candidates) {
+    try {
+      return { response: await openai(input, tools, apiKey, model), model };
+    } catch (error) {
+      lastError = error;
+      const accessDenied = error.status === 403 || error.status === 404 || /does not have access to model|model.*not available|model.*not found/i.test(error.message);
+      if (!accessDenied) throw error;
+    }
+  }
+
+  throw new Error(`OpenAI projesinde Developer Mode için denenmiş modellerin hiçbirine erişim yok. Son hata: ${lastError?.message || 'Model erişimi reddedildi.'} OpenAI Platform'da API anahtarının bağlı olduğu projeye model erişimi verin veya başka bir proje anahtarı kullanın.`);
 }
 
 const tools = [
@@ -136,7 +164,7 @@ export default async function handler(req, res) {
   if (!task || task.length > 12000) return json(res, 400, { error: 'Görev 1–12000 karakter arasında olmalı.' });
 
   try {
-    const model = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
+    const preferredModel = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
     const baseRef = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, githubToken);
     const branch = `codefusion/auto-${Date.now().toString(36)}`;
     await github(`/repos/${OWNER}/${REPO}/git/refs`, githubToken, {
@@ -184,11 +212,11 @@ export default async function handler(req, res) {
       throw new Error('Bilinmeyen araç çağrısı.');
     };
 
-    let response = await openai(
+    let { response, model: activeModel } = await openaiWithFallback(
       [{ role: 'user', content: `Geliştirme görevi:\\n${task}\\n\\nÖnce mevcut proje dosyalarını incele. Gerekli değişiklikleri uygula. Görevi tamamlayınca kısa bir özet ver.` }],
       tools,
       openaiKey,
-      model
+      preferredModel
     );
 
     let toolCalls = 0;
@@ -207,7 +235,9 @@ export default async function handler(req, res) {
         }
         outputs.push({ type: 'function_call_output', call_id: call.call_id, output: JSON.stringify(output) });
       }
-      response = await openai([...(response.output || []), ...outputs], tools, openaiKey, model);
+      const next = await openaiWithFallback([...(response.output || []), ...outputs], tools, openaiKey, activeModel);
+      response = next.response;
+      activeModel = next.model;
     }
 
     if (!changedFiles.length) {
