@@ -60,7 +60,7 @@ async function openai(input, tools, apiKey, model, previousResponseId = null) {
     },
     body: JSON.stringify({
       model,
-      reasoning: { effort: 'high' },
+      reasoning: { effort: 'medium' },
       instructions: [
         'You are CodeFusion AI Developer Mode, an autonomous software engineer.',
         'Work only inside the supplied CodeFusion AI repository. Inspect before editing.',
@@ -136,7 +136,7 @@ export default async function handler(req, res) {
   if (!task || task.length > 12000) return json(res, 400, { error: 'Görev 1–12000 karakter arasında olmalı.' });
 
   try {
-    const model = process.env.OPENAI_MODEL || 'gpt-6.3-astra';
+    const model = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
     const baseRef = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${BASE_BRANCH}`, githubToken);
     const branch = `codefusion/auto-${Date.now().toString(36)}`;
     await github(`/repos/${OWNER}/${REPO}/git/refs`, githubToken, {
