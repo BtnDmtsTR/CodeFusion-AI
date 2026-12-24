@@ -147,7 +147,7 @@ export default async function handler(req, res) {
     let changedFiles = [];
     const runTool = async (name, args) => {
       if (name === 'list_project_files') {
-        const branchRef = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${encodeURIComponent(branch)}`, githubToken);
+        const branchRef = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${encodeURIComponent(branch).replace(/%2F/g, '/')}`, githubToken);
         const branchCommit = await github(`/repos/${OWNER}/${REPO}/git/commits/${branchRef.object.sha}`, githubToken);
         const tree = await github(`/repos/${OWNER}/${REPO}/git/trees/${branchCommit.tree.sha}?recursive=1`, githubToken);
         return tree.tree.filter((item) => item.type === 'blob' && item.path.startsWith('src/')).map((item) => item.path);
