@@ -1,0 +1,38 @@
+name: CodeFusion CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/codefusion-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proposed changes
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find src/api -type f -name '*.js' -print)
+      - name: Check whitespace errors
+        run: git diff --check origin/main...HEAD
+      - name: Verify required application files
+        run: |
+          test -s src/index.html
+          test -s src/api/chat.js
+          test -s src/api/developer.js
