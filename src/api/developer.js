@@ -50,7 +50,7 @@ async function github(path, token, options = {}) {
   return data;
 }
 
-async function openai(input, tools, apiKey, model) {
+async function openai(input, tools, apiKey, model, previousResponseId = null) {
   const response = await fetch('https://api.openai.com/v1/responses', {
     method: 'POST',
     headers: {
@@ -72,6 +72,7 @@ async function openai(input, tools, apiKey, model) {
         'When finished, summarize changed files, design decisions, and any remaining risks.'
       ].join('\\n'),
       input,
+      ...(previousResponseId ? { previous_response_id: previousResponseId } : {}),
       tools,
       max_output_tokens: 12000,
       store: false
