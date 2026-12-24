@@ -2,9 +2,6 @@
   "functions": {
     "api/chat.js": {
       "maxDuration": 60
-    },
-    "api/developer.js": {
-      "maxDuration": 60
     }
   },
   "headers": [
