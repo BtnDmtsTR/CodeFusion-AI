@@ -1,0 +1,26 @@
+name: Restore CodeFusion AI source
+on:
+  push:
+    paths:
+      - "transfer/READY"
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Restore source files
+        run: |
+          mkdir -p src/api
+          base64 -d transfer/index.html.gz.b64 | gzip -d > src/index.html
+          base64 -d transfer/chat.js.gz.b64 | gzip -d > src/api/chat.js
+          base64 -d transfer/vercel.json.gz.b64 | gzip -d > src/vercel.json
+          rm -rf transfer
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src transfer
+          git commit -m "chore: restore CodeFusion AI application source"
+          git push
