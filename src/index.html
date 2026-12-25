@@ -6,19 +6,110 @@
 @media(max-width:720px){.sidebar{display:none}.topbar{padding:0 14px}.welcome{padding:20px 14px}.suggestions{max-width:340px}.composer-wrap{width:calc(100% - 22px)}.messages{padding:22px 14px}.mobile-menu{display:inline-block}.desktop-break{display:none}h1{font-size:33px}}
 
 .access-panel{position:fixed;z-index:30;right:18px;top:72px;width:min(320px,calc(100vw - 36px));padding:17px;border:1px solid #3b2b50;border-radius:13px;background:#120e1c;box-shadow:0 18px 50px #0009;display:none}.access-panel.show{display:block}.access-panel h3{font:600 15px 'Space Grotesk';margin:0 0 7px}.access-panel p{font-size:10px;color:#9b90a8;line-height:1.6;margin:0 0 12px}.access-choice{display:flex;gap:8px}.access-choice button{flex:1;padding:10px 8px;border-radius:8px;border:1px solid #443253;background:#1a1425;color:#d9cce8;font-size:11px;cursor:pointer}.access-choice button.active{border-color:#9563ee;background:#291b40;color:#fff}.access-status{font-size:10px;color:#bda6e5;margin-top:10px}.auth-gate{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 15%,#281640 0%,#100b1b 48%,#090711 100%)}.auth-gate.show{display:flex}.auth-card{width:min(420px,100%);padding:30px;border:1px solid #3a2a50;border-radius:20px;background:rgba(16,13,25,.97);box-shadow:0 25px 90px #0009}.auth-card h2{font:600 25px 'Space Grotesk';margin:0 0 8px}.auth-card p{font-size:12px;color:#9b90a8;line-height:1.7}.auth-card label{display:block;color:#b7abc5;font-size:11px;margin:13px 0 7px}.auth-card input{width:100%;height:44px;padding:0 12px;border:1px solid #3b2c50;border-radius:9px;background:#1a1425;color:#fff}.auth-primary{width:100%;height:44px;border:0;border-radius:9px;margin-top:18px;background:linear-gradient(110deg,#9563ee,#642db4);color:white;font-weight:700}.auth-secondary{border:0;background:none;color:#c7aaff;cursor:pointer;font:11px 'DM Sans';padding:10px 0}.auth-actions{display:flex;justify-content:space-between}.auth-error{display:none;margin-top:12px;padding:10px;border:1px solid #713047;border-radius:8px;background:#321923;color:#ffb4c5;font-size:11px}.auth-account{display:flex;align-items:center;gap:7px;margin-left:auto}.auth-account button{border:1px solid #382a4b;background:#191323;color:#cdbbe3;border-radius:7px;padding:6px 8px;font-size:10px}.auth-account span{font-size:10px;color:#a99bb8;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* CodeFusion AI unified Gemini-inspired visual refresh */
+:root{--bg:#08070d;--panel:#111019;--panel-2:#171522;--line:rgba(190,170,225,.13);--muted:#9b94aa;--purple:#a78bfa;--purple-2:#7c3aed}
+html{background:var(--bg);scroll-behavior:smooth}
+body{min-height:100dvh;background:radial-gradient(ellipse at 52% -12%,rgba(117,70,190,.23),transparent 42%),radial-gradient(ellipse at 100% 80%,rgba(64,35,104,.12),transparent 35%),#08070d}
+.shell{min-height:100dvh;background:transparent}
+.sidebar{width:286px;padding:24px 17px 16px;background:rgba(13,12,19,.94);border-right:1px solid var(--line);backdrop-filter:blur(24px)}
+.brand{padding:0 7px 28px}
+.brand-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#c4a6ff 0%,#8750df 48%,#4c2384 100%);box-shadow:0 8px 30px rgba(139,92,246,.28);font-size:23px}
+.brand-copy strong{font-size:17px;letter-spacing:-.45px}
+.brand-copy span{font-size:9px;letter-spacing:2.2px}
+.new-chat{height:46px;border-radius:14px;border-color:rgba(167,139,250,.34);background:linear-gradient(110deg,rgba(124,58,237,.22),rgba(59,34,86,.22));color:#eee7ff;transition:.2s}
+.new-chat:hover{border-color:#a78bfa;transform:translateY(-1px);box-shadow:0 8px 26px rgba(124,58,237,.15)}
+.side-label{margin-top:28px;color:#777187}
+.nav{height:42px;border:1px solid rgba(167,139,250,.12);border-radius:11px;background:rgba(124,58,237,.11);color:#ded0ff}
+.history button{padding:11px 12px;border-radius:10px;font-size:12px}
+.history button:hover,.history button.active{background:rgba(167,139,250,.12);color:#fff}
+.side-bottom{padding-top:16px;border-color:var(--line)}
+.avatar{background:linear-gradient(145deg,#49316b,#251a38);color:#e5d7ff}
+.main{background:linear-gradient(180deg,rgba(14,12,21,.22),rgba(8,7,13,.12))}
+.topbar{height:68px;padding:0 30px;border-bottom:1px solid var(--line);background:rgba(10,9,15,.58);backdrop-filter:blur(18px)}
+.crumb{font-size:12px;color:#9d96aa}.crumb b{color:#f1edfa}
+.status{font-size:11px;color:#aaa3b5}
+.icon{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.035);border-color:var(--line);transition:.2s}
+.icon:hover{border-color:rgba(167,139,250,.5);color:#fff;background:rgba(167,139,250,.1)}
+.chat{min-height:0;scrollbar-color:#403454 transparent;scrollbar-width:thin}
+.welcome{width:min(760px,100%);padding:38px 22px;margin:auto}
+.orb-wrap{width:118px;height:118px;margin-bottom:27px}
+.orb{width:76px;height:76px;background:radial-gradient(circle at 35% 25%,#e3d2ff 0%,#a78bfa 26%,#7440c6 58%,#30154c 100%);box-shadow:0 0 38px rgba(167,139,250,.42),0 0 100px rgba(124,58,237,.19),inset 0 0 18px rgba(255,255,255,.22);animation:cfGlow 5s ease-in-out infinite}
+.ring{border-color:rgba(184,151,255,.34)}.ring.two{border-color:rgba(140,103,214,.24)}
+@keyframes cfGlow{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.13);transform:scale(1.035)}}
+.eyebrow{font-size:10px;letter-spacing:2.6px;color:#b99aff}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.12;letter-spacing:-2.2px;margin:18px 0 15px}
+h1 em{background:linear-gradient(95deg,#e0cfff,#a78bfa 55%,#8b5cf6);-webkit-background-clip:text;background-clip:text}
+.welcome p{font-size:13px;line-height:1.9;color:#a59db2}
+.suggestions{gap:10px;margin-top:30px;max-width:660px}
+.suggestions button{padding:12px 15px;border-radius:13px;background:rgba(25,22,34,.72);border-color:rgba(190,170,225,.15);color:#c9c2d4;font-size:11px;transition:.2s}
+.suggestions button:hover{background:rgba(124,58,237,.13);border-color:rgba(167,139,250,.58);color:#fff;transform:translateY(-2px)}
+.messages{width:min(900px,100%);padding:34px 30px 28px;gap:26px}
+.msg{align-items:flex-start;gap:13px}
+.msg-icon{width:34px;height:34px;border-radius:12px;background:rgba(167,139,250,.13);color:#d7c4ff;border:1px solid rgba(167,139,250,.14)}
+.msg-body{padding:2px 0}
+.msg b{font-size:12px;color:#eee8f8}
+.msg p{font-size:14px;line-height:1.85;color:#d0cad9;margin-top:8px}
+.msg.user{justify-content:flex-end}
+.msg.user .msg-icon{order:2;background:linear-gradient(145deg,#53327c,#302044);color:#f4eaff}
+.msg.user .msg-body{flex:0 1 auto;max-width:min(78%,680px);padding:12px 16px;border-radius:18px 5px 18px 18px;background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.18)}
+.msg.user .msg-body p{margin:0;color:#f0eafa}
+.typing{margin-left:48px;color:#b9a5dc}
+.composer-wrap{width:min(900px,calc(100% - 56px));padding:12px 0 20px}
+.composer{padding:14px 15px 11px;border-radius:20px;border:1px solid rgba(190,170,225,.2);background:rgba(22,19,31,.88);box-shadow:0 18px 60px rgba(0,0,0,.26);backdrop-filter:blur(18px)}
+.composer:focus-within{border-color:rgba(167,139,250,.7);box-shadow:0 0 0 4px rgba(139,92,246,.1),0 18px 60px rgba(0,0,0,.25)}
+textarea{font-size:14px;min-height:42px;padding:6px 3px;color:#f6f1ff}
+textarea::placeholder{color:#80798d}
+.tools{gap:8px}.tool{padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.035);border-color:rgba(190,170,225,.13);font-size:11px;transition:.18s}
+.tool:hover,.tool.on{background:rgba(124,58,237,.16);border-color:rgba(167,139,250,.45);color:#e8dcff}
+.send{width:40px;height:40px;border-radius:13px;font-size:16px;box-shadow:0 6px 20px rgba(124,58,237,.25);transition:.2s}
+.send:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.disclaimer{font-size:10px;color:#777184;margin-top:10px}
+.error{border-radius:12px}
+.drawer-panel{background:rgba(16,14,23,.98);backdrop-filter:blur(20px)}
+.auth-gate{background:radial-gradient(ellipse at 50% 8%,rgba(124,58,237,.25),transparent 44%),#08070d}
+.auth-card{border-color:rgba(190,170,225,.18);border-radius:24px;background:rgba(17,15,24,.96);box-shadow:0 28px 100px rgba(0,0,0,.55)}
+.auth-card input{height:48px;border-radius:12px;background:#171420;border-color:rgba(190,170,225,.17)}
+.auth-card input:focus{outline:2px solid rgba(167,139,250,.35);border-color:#a78bfa}
+.auth-primary{height:48px;border-radius:12px;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.2)}
+.auth-primary:hover{filter:brightness(1.1)}
+.auth-secondary:hover{color:#fff}
+.access-panel{border-radius:16px;background:rgba(17,15,24,.98);backdrop-filter:blur(18px)}
+button:focus-visible{outline:2px solid #c4a6ff;outline-offset:3px}
+@media(max-width:720px){
+ .sidebar{display:flex;position:fixed;inset:0 auto 0 0;height:100dvh;width:min(292px,86vw);z-index:50;transform:translateX(-105%);transition:transform .24s ease;box-shadow:24px 0 70px rgba(0,0,0,.45)}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .topbar{height:60px;padding:0 13px;gap:9px}
+ .mobile-menu{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:#e9e1f5;font-size:17px;cursor:pointer}
+ .crumb{font-size:11px}.auth-account span{display:none}
+ .welcome{padding:24px 14px}.orb-wrap{margin-bottom:22px}
+ h1{font-size:34px;letter-spacing:-1.5px}
+ .welcome p{font-size:12px}.suggestions{gap:8px;margin-top:24px}
+ .suggestions button{font-size:10px;padding:10px 12px}
+ .messages{padding:22px 14px;gap:20px}.msg p{font-size:13px}
+ .msg.user .msg-body{max-width:86%}
+ .composer-wrap{width:calc(100% - 20px);padding:8px 0 12px}
+ .composer{border-radius:17px;padding:11px 11px 9px}
+ textarea{font-size:13px}.tool{padding:7px 9px;font-size:10px}
+ .send{width:38px;height:38px}
+ .disclaimer{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <div class="shell"><aside class="sidebar"><div class="brand"><div class="brand-icon">✦</div><div class="brand-copy"><strong>CodeFusion</strong><span>AI ASSISTANT</span></div></div><button class="new-chat" onclick="newChat()">＋ &nbsp; Yeni sohbet</button><div class="side-label">ÇALIŞMA ALANI</div><div class="nav">▤ &nbsp; Sohbetler</div><div class="side-label">SOHBET GEÇMİŞİ</div><div class="history" id="history"></div><div class="side-bottom"><div class="avatar">CF</div><div style="min-width:0;flex:1"><b id="accountName">CodeFusion User</b><small id="accountStatus">Hesap bağlanıyor…</small></div><button class="tool" id="sideSignOut" style="display:none;margin:0">Çıkış</button></div></aside>
-<main class="main"><header class="topbar"><span class="mobile-menu">✦</span><div class="crumb">CodeFusion AI　/　<b>Asistan</b></div><div class="status"><i></i><span id="status">Hazır</span></div><button class="icon" id="accessButton" style="display:none">Erişim</button><div class="auth-account"><span id="accountEmail"></span><button id="topSignOut" style="display:none">Çıkış</button></div><button class="icon" onclick="toggleSettings()">⚙</button></header><section class="chat" id="chat"><div class="welcome" id="welcome"><div class="orb-wrap"><div class="orb">✧</div><div class="ring"></div><div class="ring two"></div></div><div class="eyebrow"><span class="dot"></span> KİŞİSEL YAPAY ZEKÂN</div><h1>Merhaba, <em>nasıl yardımcı</em><br>olabilirim?</h1><p>Ben CodeFusion AI. Fikirlerini geliştirmek, kod yazmak ve<br class="desktop-break"> günlük işlerini kolaylaştırmak için buradayım.</p><div class="suggestions"><button onclick="suggest('Bana kendini tanıt')">✧ &nbsp;Bana kendini tanıt</button><button onclick="suggest('Bir FiveM Lua kodunu incele')">✧ &nbsp;Bir FiveM Lua kodunu incele</button><button onclick="suggest('Yeni bir proje planlayalım')">✧ &nbsp;Yeni bir proje planlayalım</button></div></div></section>
+<main class="main"><header class="topbar"><button class="mobile-menu" type="button" onclick="toggleMobileSidebar()" aria-label="Menüyü aç">☰</button><div class="crumb">CodeFusion AI　/　<b>Asistan</b></div><div class="status"><i></i><span id="status">Hazır</span></div><button class="icon" id="accessButton" style="display:none">Erişim</button><div class="auth-account"><span id="accountEmail"></span><button id="topSignOut" style="display:none">Çıkış</button></div><button class="icon" onclick="toggleSettings()">⚙</button></header><section class="chat" id="chat"><div class="welcome" id="welcome"><div class="orb-wrap"><div class="orb">✧</div><div class="ring"></div><div class="ring two"></div></div><div class="eyebrow"><span class="dot"></span> KİŞİSEL YAPAY ZEKÂN</div><h1>Merhaba, <em>nasıl yardımcı</em><br>olabilirim?</h1><p>Ben CodeFusion AI. Fikirlerini geliştirmek, kod yazmak ve<br class="desktop-break"> günlük işlerini kolaylaştırmak için buradayım.</p><div class="suggestions"><button onclick="suggest('Bana kendini tanıt')">✧ &nbsp;Bana kendini tanıt</button><button onclick="suggest('Bir FiveM Lua kodunu incele')">✧ &nbsp;Bir FiveM Lua kodunu incele</button><button onclick="suggest('Yeni bir proje planlayalım')">✧ &nbsp;Yeni bir proje planlayalım</button></div></div></section>
 <div id="error" class="error" style="display:none"></div><footer class="composer-wrap"><form class="composer" onsubmit="send(event)"><textarea id="prompt" rows="1" placeholder="CodeFusion AI'ya bir şey sor..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();document.getElementById('formSend').click()}"></textarea><div id="fileLabel"></div><div class="composer-bottom"><div class="tools"><button type="button" class="tool" onclick="document.getElementById('file').click()">＋ Dosya</button><input id="file" type="file" hidden accept=".txt,.md,.csv,.json,.js,.ts,.tsx,.jsx,.py,.lua,.php,.html,.css,.log,.pdf,image/*" onchange="pickFile(event)"><button type="button" class="tool" id="searchBtn" onclick="toggleSearch()">⌕ Web</button><button type="button" class="tool" id="voiceBtn" onclick="toggleVoice()">🎙 Ses</button></div><button id="formSend" class="send" type="submit">➤</button></div></form><div class="disclaimer">CodeFusion AI yanıtları hata içerebilir. Önemli bilgileri doğrula.</div></footer></main></div>
 <div class="drawer" id="drawer" onclick="if(event.target===this)toggleSettings()"><div class="drawer-panel"><h2>Ayarlar</h2><p style="color:#92869f;font-size:11px;line-height:1.7">Kişisel asistan tercihleri. API anahtarı sunucuda, Vercel Environment Variables bölümünde tutulur.</p><label>Asistan kişiliği</label><select id="personality"><option value="helpful">Yardımcı ve doğal</option><option value="developer">Teknik yazılım uzmanı</option><option value="concise">Kısa ve net</option></select><label>Sesli yanıt</label><select id="voicePref"><option value="on">Kadın sesiyle oku</option><option value="off">Sesli yanıt kapalı</option></select><label>Model</label><input id="model" value="Sunucu varsayılanı" disabled><button class="tool" onclick="saveSettings()">Ayarları kaydet</button><button class="tool" onclick="clearAll()">Tüm sohbetleri sil</button></div></div>
 <div class="access-panel" id="accessPanel"><h3>Bilgisayar erişimi</h3><p>Kısıtlı erişimde dosya yazma, silme ve terminal işlemleri öncesinde onay istenir. Tam erişimde oturum boyunca bu onaylar atlanır. Dosya ve klasör izin sınırları korunur.</p><div class="access-choice"><button id="restrictedMode">Kısıtlı Erişim</button><button id="fullMode">Tam Erişim</button></div><div class="access-status" id="accessStatus">Kısıtlı erişim etkin</div></div><div class="auth-gate show" id="authGate"><div class="auth-card"><div class="brand" style="padding:0 0 18px"><div class="brand-icon">✦</div><div class="brand-copy"><strong>CodeFusion</strong><span>AI ACCOUNT</span></div></div><h2 id="authTitle">Hesabına giriş yap</h2><p id="authDescription">CodeFusion AI kullanmak için giriş yap veya yeni hesap oluştur.</p><form id="authForm"><label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" required placeholder="ornek@mail.com"><label for="authPassword">Şifre</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter"><button class="auth-primary" id="authSubmit" type="submit">Giriş yap</button></form><div class="auth-actions"><button class="auth-secondary" id="authToggle" type="button">Hesap oluştur</button><button class="auth-secondary" id="authForgot" type="button">Şifremi unuttum</button></div><div class="auth-error" id="authError"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);let chats=[],chatStorageKey='cf_chats_guest',active=null,attached=null,webSearch=false,recognition=null;
 function persist(){localStorage.setItem(chatStorageKey,JSON.stringify(chats));renderHistory()}
-function newChat(){active=null;attached=null;$('fileLabel').innerHTML='';$('prompt').value='';renderChat()}
-function renderHistory(){$('history').innerHTML='';[...chats].reverse().forEach(c=>{let b=document.createElement('button');b.textContent=c.title;b.className=c.id===active?'active':'';b.onclick=()=>{active=c.id;renderChat()};$('history').append(b)})}
+function newChat(){active=null;attached=null;$('fileLabel').innerHTML='';$('prompt').value='';document.querySelector('.sidebar')?.classList.remove('mobile-open');renderChat()}
+function toggleMobileSidebar(){document.querySelector('.sidebar')?.classList.toggle('mobile-open')}
+function renderHistory(){$('history').innerHTML='';[...chats].reverse().forEach(c=>{let b=document.createElement('button');b.textContent=c.title;b.className=c.id===active?'active':'';b.onclick=()=>{active=c.id;document.querySelector('.sidebar')?.classList.remove('mobile-open');renderChat()};$('history').append(b)})}
 function renderChat(){let c=chats.find(x=>x.id===active);$('chat').innerHTML='';if(!c||!c.messages.length){$('chat').innerHTML='<div class="welcome" id="welcome"><div class="orb-wrap"><div class="orb">✧</div><div class="ring"></div><div class="ring two"></div></div><div class="eyebrow"><span class="dot"></span> KİŞİSEL YAPAY ZEKÂN</div><h1>Merhaba, <em>nasıl yardımcı</em><br>olabilirim?</h1><p>Ben CodeFusion AI. Fikirlerini geliştirmek, kod yazmak ve<br class="desktop-break"> günlük işlerini kolaylaştırmak için buradayım.</p><div class="suggestions"><button onclick="suggest(\'Bana kendini tanıt\')">✧ &nbsp;Bana kendini tanıt</button><button onclick="suggest(\'Bir FiveM Lua kodunu incele\')">✧ &nbsp;Bir FiveM Lua kodunu incele</button><button onclick="suggest(\'Yeni bir proje planlayalım\')">✧ &nbsp;Yeni bir proje planlayalım</button></div></div>';renderHistory();return}
-let wrap=document.createElement('div');wrap.className='messages';c.messages.forEach(m=>{let row=document.createElement('div');row.className='msg';let ico=document.createElement('div');ico.className='msg-icon';ico.textContent=m.role==='assistant'?'✦':'U';let body=document.createElement('div');body.className='msg-body';let b=document.createElement('b');b.textContent=m.role==='assistant'?'CodeFusion AI':'Sen';let p=document.createElement('p');p.textContent=m.content;body.append(b,p);if(m.image){let img=document.createElement('img');img.src=m.image;body.append(img)}row.append(ico,body);wrap.append(row)});$('chat').append(wrap);$('chat').scrollTop=$('chat').scrollHeight;renderHistory()}
+let wrap=document.createElement('div');wrap.className='messages';c.messages.forEach(m=>{let row=document.createElement('div');row.className='msg '+(m.role==='assistant'?'assistant':'user');let ico=document.createElement('div');ico.className='msg-icon';ico.textContent=m.role==='assistant'?'✦':'U';let body=document.createElement('div');body.className='msg-body';let b=document.createElement('b');b.textContent=m.role==='assistant'?'CodeFusion AI':'Sen';let p=document.createElement('p');p.textContent=m.content;body.append(b,p);if(m.image){let img=document.createElement('img');img.src=m.image;body.append(img)}row.append(ico,body);wrap.append(row)});$('chat').append(wrap);$('chat').scrollTop=$('chat').scrollHeight;renderHistory()}
 function suggest(t){$('prompt').value=t;$('prompt').focus()}
 function toggleSearch(){webSearch=!webSearch;$('searchBtn').classList.toggle('on',webSearch)}
 function toggleSettings(){$('drawer').classList.toggle('show')}
